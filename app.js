@@ -182,8 +182,12 @@ $('salvaE').onclick=()=>{const t=$('cx').value.trim();if(!blocos(t).length)retur
 $('volta').onclick=async()=>{if(!await confirma('Voltar ao texto original?','As mudanças que você fez neste roteiro serão perdidas.','Voltar ao original','Manter o meu texto'))return;LS.x(ch('ed'));$('dE').close();monta()};
 addEventListener('resize',ajeita);addEventListener('beforeunload',e=>{if(G)e.preventDefault()});
 /* ---- entrada ---- */
-async function entra(c){let r;try{r=await Cofre.chave(c)}catch{return false}LS.s('chave',c);$('fchave').hidden=true;AS=r.aulas;for(const a of(await op('a','readonly',s=>s.getAll()).catch(()=>null))||[])AS.push(a);await Pasta.inicia();tam(0);if(Pasta.ok)await sincroniza();portal();return true}
+/* além do navegador, a chave vai para o gerenciador de senhas: vale nos outros aparelhos com a mesma conta */
+const CH='Teleprompter Gino Terentim';
+async function lembra(c){try{navigator.storage?.persist?.()}catch{}if(!window.PasswordCredential||LS.g('senha',0))return;try{await navigator.credentials.store(new PasswordCredential({id:CH,name:CH,password:c}));LS.s('senha',1)}catch{}}
+async function salva(){if(!window.PasswordCredential)return'';try{return(await navigator.credentials.get({password:true,mediation:'optional'}))?.password||''}catch{return''}}
+async function entra(c){let r;try{r=await Cofre.chave(c)}catch{return false}LS.s('chave',c);$('fchave').hidden=true;$('camA').hidden=false;lembra(c);AS=r.aulas;for(const a of(await op('a','readonly',s=>s.getAll()).catch(()=>null))||[])AS.push(a);await Pasta.inicia();tam(0);if(Pasta.ok)await sincroniza();portal();return true}
 $('fchave').onsubmit=async e=>{e.preventDefault();if(!await entra($('chave').value.trim().replace(/^.*#/,'')))aviso('Esta chave não abriu as aulas. Confira o link completo.')};
-(async()=>{const h=location.hash.slice(1);if(h)history.replaceState(null,'',location.pathname);if(!((h&&await entra(h))||(LS.g('chave','')&&await entra(LS.g('chave','')))))$('fchave').hidden=false})();
+(async()=>{const h=location.hash.slice(1);if(h)history.replaceState(null,'',location.pathname);if((h&&await entra(h))||(LS.g('chave','')&&await entra(LS.g('chave',''))))return;$('fchave').hidden=false;const c=await salva();if(c&&!await entra(c))LS.x('senha')})();
 window.__tp={get pos(){return pos},get els(){return els},get cenas(){return cenas},get lin(){return LIN},get k(){return kAt}};
 }
