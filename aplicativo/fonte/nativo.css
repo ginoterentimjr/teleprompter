@@ -7,3 +7,4 @@ html.app{--hb:46px}.app body{padding-top:var(--hb);-webkit-user-select:none;user
 @media(max-width:1330px){#barra nav span{display:none}#barra nav button[aria-pressed=true] span{display:inline}}@media(max-width:1180px){.bi b,#bDis{display:none}}
 .mcheia #barra{padding-left:14px}.app:has(.foco){--hb:0px}.app:has(.foco) #barra{display:none}.app .marca{visibility:hidden}
 .nvl{margin:0 0 18px;padding-left:20px;line-height:1.6;max-height:46vh;overflow:auto}.nvl li{margin:4px 0}.brr{height:10px;border-radius:9px;background:#120d0b;overflow:hidden;margin:6px 0 20px}.brr i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
+.bi b i{font-style:normal;font-weight:700;color:var(--or)}

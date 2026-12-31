@@ -9,6 +9,6 @@ Portal de aulas com teleprompter que acompanha a voz, troca o slide na hora cert
 
 Bibliotecas: PDF.js (Apache 2.0), PeerJS (MIT) e qrcode-generator (MIT).
 
-## Aplicativo do Mac
+## Teleprompter Studio, para o Mac
 
 Baixe em [Releases](https://github.com/ginoterentimjr/teleprompter/releases/latest). Como funciona: [aplicativo/LEIA-ME.md](aplicativo/LEIA-ME.md).

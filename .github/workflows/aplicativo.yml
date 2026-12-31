@@ -1,4 +1,4 @@
-name: Aplicativo do Mac
+name: Teleprompter Studio
 on:
   push:
     branches: [main]
@@ -47,4 +47,4 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cd aplicativo; V=$(node -p "require('./homologado.json').versao"); if gh release view "v$V" >/dev/null 2>&1; then echo "A $V já está publicada."; exit 0; fi
-          gh release create "v$V" dist/Teleprompter.pkg dist/Teleprompter.dmg dist/Teleprompter.zip dist/Teleprompter.streamDeckPlugin dist/versao.json --title "Teleprompter $V" --notes-file dist/notas.md --latest
+          gh release create "v$V" dist/Teleprompter.pkg dist/Teleprompter.dmg dist/Teleprompter.zip dist/Teleprompter.streamDeckPlugin dist/versao.json --title "Teleprompter Studio $V" --notes-file dist/notas.md --latest

@@ -25,6 +25,7 @@ extendInfo:{NSCameraUseContinuityCameraDeviceType:true,NSMicrophoneUsageDescript
 J
 cp build/empacota.mjs ./.empacota.mjs; node .empacota.mjs; rm .empacota.mjs; APP="build/pronto/Teleprompter-darwin-universal/Teleprompter.app"; [ -d "$APP" ]
 lipo -info "$APP/Contents/Resources/app/voz.node"
+/usr/libexec/PlistBuddy -c "Delete :CFBundleDisplayName" "$APP/Contents/Info.plist" 2>/dev/null || true; /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Teleprompter Studio" "$APP/Contents/Info.plist"
 # assinatura: sem certificado da Apple, a identidade fica presa ao nome do aplicativo, e as permissões continuam valendo a cada versão
 codesign --force --deep --sign - "$APP" 2>/dev/null; codesign --force --sign - --identifier "$ID" --requirements "=designated => identifier \"$ID\"" "$APP"; codesign --verify --deep --strict "$APP"; codesign -dr - "$APP" 2>&1 | tail -1
 rm -rf build/Teleprompter.app; ditto "$APP" build/Teleprompter.app

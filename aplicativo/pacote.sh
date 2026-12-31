@@ -6,7 +6,7 @@ ditto -c -k --keepParent "$A" dist/Teleprompter.zip
 R=build/raiz; mkdir -p $R/Applications build/dmg; ditto "$A" $R/Applications/Teleprompter.app; pkgbuild --analyze --root $R build/c.plist >/dev/null; plutil -replace 0.BundleIsRelocatable -bool NO build/c.plist
 pkgbuild --root $R --component-plist build/c.plist --scripts instalador --identifier $ID.pkg --version "$V" --install-location / build/base.pkg >/dev/null
 cat > build/d.xml <<X
-<?xml version="1.0" encoding="utf-8"?><installer-gui-script minSpecVersion="1"><title>Teleprompter $V</title><options customize="never" hostArchitectures="arm64,x86_64"/><domains enable_localSystem="true"/><choices-outline><line choice="a"/></choices-outline><choice id="a"><pkg-ref id="$ID.pkg"/></choice><pkg-ref id="$ID.pkg">base.pkg</pkg-ref></installer-gui-script>
+<?xml version="1.0" encoding="utf-8"?><installer-gui-script minSpecVersion="1"><title>Teleprompter Studio $V</title><options customize="never" hostArchitectures="arm64,x86_64"/><domains enable_localSystem="true"/><choices-outline><line choice="a"/></choices-outline><choice id="a"><pkg-ref id="$ID.pkg"/></choice><pkg-ref id="$ID.pkg">base.pkg</pkg-ref></installer-gui-script>
 X
 productbuild --distribution build/d.xml --package-path build dist/Teleprompter.pkg >/dev/null
 ditto "$A" build/dmg/Teleprompter.app; ln -sf /Applications build/dmg/Aplicativos; hdiutil create -volname "Teleprompter" -srcfolder build/dmg -ov -format UDZO dist/Teleprompter.dmg >/dev/null

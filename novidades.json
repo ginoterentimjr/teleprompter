@@ -1,9 +1,18 @@
 {
  "versoes": [
   {
+   "v": "1.0.1",
+   "data": "2026-12-31",
+   "titulo": "Web e Studio, com a pasta do Dropbox no Mac.",
+   "itens": [
+    "O Studio passa a aceitar a pasta do Dropbox e a de Downloads para guardar as gravações, e lembra dela ao abrir.",
+    "Os nomes agora são Web, no navegador, e Studio, no Mac."
+   ]
+  },
+  {
    "v": "1.0.0",
    "data": "2026-12-31",
-   "titulo": "Primeira versão numerada, igual na web e no aplicativo do Mac.",
+   "titulo": "Primeira versão numerada, igual na Web e no Studio.",
    "itens": [
     "Texto que acompanha a voz, com slides que trocam na hora certa.",
     "Gravação em qualidade de estúdio, com teste de microfone, laudo do áudio e regravação de um trecho.",
@@ -15,7 +24,7 @@
     "Painel de tempo: real, planejado, fora do roteiro e total do curso.",
     "Material bruto e editado, transcrição, legenda e highlights.",
     "Stream Deck e pedal da Elgato: 21 teclas com as mesmas cores da tela e o tempo ao vivo.",
-    "No aplicativo: menus do Mac, texto direto no monitor escolhido e aviso de versão nova."
+    "No Studio, o aplicativo do Mac: menus do Mac, texto direto no monitor escolhido e aviso de versão nova."
    ]
   }
  ]
