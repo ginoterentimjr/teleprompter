@@ -42,5 +42,8 @@ function srt(m){const o=junta(m),D=m.am/m.sr,cs=[];let c=[];const n=()=>c.reduce
  for(const x of o){if(c.length&&(n()+1+x.w.length>80||x.t-c.at(-1).t>1.3||x.t-c[0].t>5.6))fecha();c.push(x);if(/[.!?…]["”')]?$/.test(x.w)&&n()>=18||/[,;:]$/.test(x.w)&&n()>=52)fecha()}fecha();
  return cs.map((c,i)=>{const a=c[0].t,pr=cs[i+1]?.[0].t??D,b=Math.min(pr-.04,Math.max(c.at(-1).t+.7,a+1)),t=c.map(x=>x.w).join(' ');return`${i+1}\r\n${hms(a)} --> ${hms(Math.max(a+.2,Math.min(b,D)))}\r\n${duas(t)}\r\n`}).join('\r\n')}
 function duas(t){if(t.length<=42)return t;let b=-1,m=1e9;for(let i=0;i<t.length;i++)if(t[i]===' '){const d=Math.max(i,t.length-i-1)+(/[,.;:?!]/.test(t[i-1])?-5:0);if(d<m){m=d;b=i}}return b<0?t:t.slice(0,b)+'\r\n'+t.slice(b+1)}
-return{junta,semErros,texto,srt}})();
+/* trechos fora do roteiro, com o que foi dito */
+function foras(m){const o=junta(m),r=[];let a=null,d=0;const fim=()=>{if(a){const q=a.x.slice(0,a.x.length-d);if(q.filter(x=>x.p<0).length>=8&&q.at(-1).t-q[0].t>=3)r.push({ini:+Math.max(0,q[0].t-.3).toFixed(2),fim:+(q.at(-1).t+.4).toFixed(2),palavra:a.p,texto:q.map(x=>x.w).join(' ')});a=null}d=0};let u=0;
+ for(const x of o){if(x.p<0){a??={x:[],p:u};a.x.push(x);d=0}else{u=x.p;if(a){a.x.push(x);if(++d>4)fim()}}}fim();return r}
+return{junta,semErros,texto,srt,foras}})();
 if(typeof module!=='undefined')module.exports=Fala;

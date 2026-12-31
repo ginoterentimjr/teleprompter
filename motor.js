@@ -53,5 +53,15 @@ function segue(ws,pos,texto,st){const h=ouvidas(texto).slice(-14);if(!h.length)r
  if(!forte){return d>0&&d<=8?a:pos}
  const conf=st.e>=0&&n>=st.e-1&&n<=st.e+9;st.k=conf&&n>st.e?st.k+1:conf?st.k:1;st.e=n;
  const pede=l.n>=8&&l.s>=4&&l.s-l.seg>=1.5?1:dist<0?3:2;if(st.k>=pede){st.e=-1;st.k=0;return n}return d>0&&d<=8?a:pos}
-return{limpa,ouvidas,alinhar,parecido,novo,segue}})();
+/* ---- dentro ou fora do roteiro ----
+   Olha as últimas palavras ouvidas: se a fala segue e o texto quase não anda, a pessoa está contando algo dela. O começo e a volta são datados para trás, no instante em que aconteceram. Pausas contam no trecho em que acontecem. */
+const JF=12,JV=6;
+function escuta(p0=0,t=0){return{h:[[t,0,p0]],ini:null,lista:[]}}
+function ouve(e,t,W,pos){const u=e.h.at(-1);if(pos<u[2]){e.h=[[t,W,pos]];return e.ini!=null}if(W<=u[1]){if(pos>u[2])u[2]=pos;return e.ini!=null}e.h.push([t,W,pos]);if(e.h.length>60)e.h.shift();
+ const de=n=>{for(let i=e.h.length-1;i>=0;i--)if(W-e.h[i][1]>=n)return e.h[i];return null};
+ if(e.ini==null){const a=de(JF);if(a&&pos-a[2]<=(W-a[1])*.25&&t-a[0]>=2){e.ini=a[0];e.h=e.h.filter(x=>x[0]>=a[0])}}
+ else{const a=de(JV);if(a&&pos-a[2]>=(W-a[1])*.6){e.lista.push([e.ini,Math.max(e.ini,a[0])]);e.ini=null;e.h=[a,e.h.at(-1)]}}
+ return e.ini!=null}
+const foraAte=(e,t)=>e.ini==null?e.lista:[...e.lista,[e.ini,t]];
+return{escuta,ouve,foraAte,limpa,ouvidas,alinhar,parecido,novo,segue}})();
 if(typeof module!=='undefined')module.exports=Motor;
