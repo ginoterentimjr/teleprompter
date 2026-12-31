@@ -1,6 +1,18 @@
 {
  "versoes": [
   {
+   "v": "1.7.0",
+   "data": "2026-12-31",
+   "titulo": "O que você gravou aparece em qualquer aparelho.",
+   "itens": [
+    "Cada gravação ganha uma ficha central. O vídeo aparece como gravado em qualquer navegador ou computador com a sua chave, mesmo quando os arquivos não estão ali.",
+    "Se os arquivos estão no Dropbox, há botões para baixar o bruto e o editado e para abrir a pasta. É preciso estar com o seu Dropbox aberto.",
+    "Para gravações guardadas em outro lugar, você pode acrescentar um link de download, que vale em todos os aparelhos.",
+    "O andamento da produção também aparece em todos os aparelhos, sem precisar escolher a pasta.",
+    "As fichas ficam cifradas com a chave das suas aulas. O áudio não sai de onde você guardou."
+   ]
+  },
+  {
    "v": "1.6.0",
    "data": "2026-12-31",
    "titulo": "Grave, clique em Processar áudio e acompanhe a produção.",
