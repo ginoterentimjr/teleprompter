@@ -1,6 +1,16 @@
 {
  "versoes": [
   {
+   "v": "1.5.0",
+   "data": "2026-12-31",
+   "titulo": "O editado não corta mais palavras.",
+   "itens": [
+    "Cada corte agora começa e termina em uma pausa da sua voz. Se você marcou Editar e não repetiu a frase, o trecho fica inteiro.",
+    "Ao concluir, uma tela pergunta onde guardar: na sua pasta do Dropbox, em Downloads ou depois.",
+    "O bruto e o editado vão para pastas separadas, dentro da pasta de cada vídeo."
+   ]
+  },
+  {
    "v": "1.4.0",
    "data": "2026-12-31",
    "titulo": "Todas as suas marcações em uma lista.",
