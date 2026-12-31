@@ -1,0 +1,13 @@
+name: Prova do celular
+on:
+  push: { branches: [main, prova-celular], paths: ["elo.js", "aplicativo/prova-elo.mjs", ".github/workflows/celular.yml"] }
+  workflow_dispatch:
+jobs:
+  provar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node aplicativo/prova-elo.mjs
