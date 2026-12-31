@@ -1,8 +1,10 @@
-# Teleprompter
+# Teleprompter Gino Terentim
 
-Teleprompter para narração: ouve a voz em tempo real, acompanha o texto, troca o slide na última palavra de cada cena e grava o áudio em WAV (48 kHz, 24 bits) com o tempo de cada palavra.
+Portal de aulas com teleprompter que acompanha a voz, troca o slide na hora certa e grava o áudio.
 
-- Endereço: https://ginoterentimjr.github.io/teleprompter/ (abrir com o link completo, que traz a chave do roteiro)
-- `conteudo.bin`: roteiros e slides cifrados (AES-GCM). A chave não fica no repositório.
-- `motor.js`: alinhamento da fala com o texto. `app.js`: estúdio. `worklet.js`: captura do áudio.
-- Navegador recomendado: Google Chrome no computador.
+- `index.html`, `app.js`, `base.js`, `motor.js`: portal, estúdio e alinhamento da voz com o texto.
+- `fone.html`: tela do iPhone (slide, texto ou os dois), em conexão direta com o Mac.
+- `conteudo.bin` e `material/`: roteiros, slides e materiais cifrados. Abrem só com a chave do link completo.
+- As gravações nunca vêm para cá: ficam no navegador e na pasta escolhida no computador.
+
+Bibliotecas: PDF.js (Apache 2.0), PeerJS (MIT) e qrcode-generator (MIT).
