@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.4.0",
+   "data": "2026-12-31",
+   "titulo": "Todas as suas marcações em uma lista.",
+   "itens": [
+    "O botão Marcações, no estúdio, mostra tudo o que você marcou no vídeo: Importante, Editar e Não parece eu. Também abre pela gravação.",
+    "Cada marcação entende o contexto: acha onde a ideia começa e termina, compensa o atraso do clique e explica por que escolheu aquele trecho.",
+    "Para ajustar, clique nas frases que entram ou saem. Você também pode ouvir o trecho, comentar, retirar e desfazer.",
+    "O documento de highlights traz a ideia inteira, com o começo e o fim de cada trecho."
+   ]
+  },
+  {
    "v": "1.3.1",
    "data": "2026-12-31",
    "titulo": "A tela do celular cabe em qualquer aparelho.",

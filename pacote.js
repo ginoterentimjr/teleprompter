@@ -5,9 +5,9 @@ const te=new TextEncoder(),posEm=(m,t)=>{let p=0;for(const[x,y]of m.marcas){if(x
 function linha(m,E){const S=E.mapa.map((s,i)=>({...s,f:(E.mapa[i+1]?.t??E.dur)-s.t})),ouviu=[],marcas=[],notas=[];
  for(const s of S){for(const[fim,tx,tw]of s.m.ouviu||[]){const ws=tx.trim().split(/\s+/).filter(Boolean),k=[],n=ws.length,W=ws.map((_,i)=>tw?.length?tw[Math.min(tw.length-1,Math.round(i*(tw.length-1)/Math.max(1,n-1)))]:fim-(n-1-i)*.38);ws.forEach((w,i)=>{const v=W[i]-.35;if(v>=s.a-.02&&v<s.a+s.f-.02)k.push([w,+(s.t+W[i]-s.a).toFixed(2)])});if(k.length)ouviu.push([+(k.at(-1)[1]+.05).toFixed(2),k.map(x=>x[0]).join(' '),k.map(x=>x[1])])}
   marcas.push([+s.t.toFixed(3),posEm(s.m,s.a)]);for(const[t,p]of s.m.marcas)if(t>s.a&&t<s.a+s.f)marcas.push([+(s.t+t-s.a).toFixed(3),p]);
-  for(const n of s.m.notas||[])if(n.tipo==='importante'&&n.tempo>=s.a&&n.tempo<s.a+s.f)notas.push({...n,tempo:+(s.t+n.tempo-s.a).toFixed(2)})}
+  for(const n of s.m.notas||[])if(n.tipo==='importante'&&n.tempo>=s.a&&n.tempo<s.a+s.f)notas.push({...n,tempo:+(s.t+n.tempo-s.a).toFixed(2),...(n.de!=null&&n.de>=s.a-.2&&n.ate<=s.a+s.f+.2?{de:+(s.t+n.de-s.a).toFixed(2),ate:+(s.t+n.ate-s.a).toFixed(2)}:{de:undefined,ate:undefined})})}
  /* um Importante que caiu em um trecho regravado continua valendo, no começo do trecho novo */
- for(const n of m.notas||[]){if(n.tipo!=='importante'||S.some(s=>s.m===m&&n.tempo>=s.a&&n.tempo<s.a+s.f))continue;const s=S.find(s=>s.m!==m&&n.tempo>=s.m.remendo.ini&&n.tempo<=s.m.remendo.fim)||S.find(s=>s.m===m&&s.a>=n.tempo);if(s)notas.push({...n,tempo:+(s.t+1).toFixed(2)})}
+ for(const n of m.notas||[]){if(n.tipo!=='importante'||S.some(s=>s.m===m&&n.tempo>=s.a&&n.tempo<s.a+s.f))continue;const s=S.find(s=>s.m!==m&&n.tempo>=s.m.remendo.ini&&n.tempo<=s.m.remendo.fim)||S.find(s=>s.m===m&&s.a>=n.tempo);if(s)notas.push({...n,tempo:+(s.t+1).toFixed(2),de:undefined,ate:undefined})}
  return{...m,am:Math.round(E.dur*m.sr),ouviu,marcas,notas:notas.sort((a,b)=>a.tempo-b.tempo),editado:true}}
 /* ---- highlights em Word ---- */
 const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
