@@ -1,6 +1,18 @@
 {
  "versoes": [
   {
+   "v": "1.2.0",
+   "data": "2026-12-31",
+   "titulo": "Nenhuma tela apaga, e o celular vira o controle completo.",
+   "itens": [
+    "O celular fica com a tela acesa o tempo todo, como leitor do texto ou como controle, e mostra que está assim.",
+    "No estúdio, o computador e os monitores extras também não apagam, mesmo sem gravar.",
+    "Não parece eu entrou no controle do celular, na barra de leitura do celular e na janela flutuante, ao lado de Importante e Editar.",
+    "Os textos agora dizem celular: funciona no iPhone e no Android.",
+    "No Studio, as janelas do texto e dos botões voltaram a ter o visual certo."
+   ]
+  },
+  {
    "v": "1.1.0",
    "data": "2026-12-31",
    "titulo": "Escolha por onde você ouve.",
