@@ -1,6 +1,18 @@
 {
  "versoes": [
   {
+   "v": "1.3.0",
+   "data": "2026-12-31",
+   "titulo": "O celular agora liga de verdade.",
+   "itens": [
+    "O celular tem dois caminhos para falar com o Mac: o direto e um pela internet, cifrado. Não precisa mais estar na mesma rede.",
+    "Se o Mac for recarregado ou reaberto, o celular volta sozinho, sem ler o código de novo.",
+    "A tela do celular só diz que está ligada quando está, e explica o que falta quando não está.",
+    "Tocou no celular, o mesmo botão brilha no computador. Cada botão mostra quantas marcações já tem, no celular e no computador.",
+    "Os slides chegam um a um, começando pelo que está na tela, e o controle abre mais rápido."
+   ]
+  },
+  {
    "v": "1.2.0",
    "data": "2026-12-31",
    "titulo": "Nenhuma tela apaga, e o celular vira o controle completo.",
