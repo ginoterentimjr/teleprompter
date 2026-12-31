@@ -90,7 +90,7 @@ async function lista(){const l=$('lt');l.textContent='';let ts=(await op('t','re
   const x=document.createElement('button');x.textContent='Apagar';x.onclick=async()=>{if(x.dataset.c){for(let i=0;i<m.partes;i++){const k=m.id+':'+String(i).padStart(5,'0');delete memoria[k];await op('p','readwrite',s=>s.delete(k))}delete memoria['t'+m.id];await op('t','readwrite',s=>s.delete(m.id));lista()}else{x.dataset.c=1;x.textContent='Confirmar: apagar'}};
   r.append(b,o,s,x);l.append(r)}if(!$('dT').open)$('dT').showModal()}
 /* ---- controles ---- */
-const tam=d=>{const t=Math.max(24,Math.min(96,LS.g('tam',46)+d));LS.s('tam',t);document.documentElement.style.setProperty('--tam',t+'px');if(els.length)vai(pos,true,false)};
+const tam=d=>{const t=Math.max(24,Math.min(96,LS.g('tam',innerWidth<1300?38:46)+d));LS.s('tam',t);document.documentElement.style.setProperty('--tam',t+'px');if(els.length)vai(pos,true,false)};
 const abreV=n=>{if(gravando)return aviso('Pare a gravação antes de mudar de vídeo.');const v=orig(n);if(!v)return;if(!v.cenas.length&&!LS.g('ed'+n,null))return aviso(`O roteiro do Vídeo ${n} entra aqui depois que você aprovar os slides.`);V=n;LS.s('video',V);if(ouvindo)alterna(false);mostra(true);monta();botao();document.fonts?.ready.then(()=>vai(pos,true,false))};
 const mostra=e=>{$('inicio').hidden=e;$('estudio').hidden=!e;document.body.dataset.tela=e?'estudio':'inicio';if(!e){document.body.classList.remove('foco');cartoes()}};
 const tela=()=>{document.body.classList.toggle('foco');document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});setTimeout(()=>vai(pos,true,false),250)};
