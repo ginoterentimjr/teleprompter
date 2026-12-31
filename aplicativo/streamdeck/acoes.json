@@ -1,0 +1,229 @@
+[
+ {
+  "id": "gravar",
+  "nome": "Gravar ou concluir",
+  "icone": "circle-dot",
+  "cor": "vermelho",
+  "linhas": [
+   "Gravar"
+  ],
+  "dica": "Começa a gravação; durante a gravação, conclui. Mostra o tempo ao vivo."
+ },
+ {
+  "id": "pausar",
+  "nome": "Pausar ou continuar",
+  "icone": "pause",
+  "cor": "pedra",
+  "linhas": [
+   "Pausar"
+  ],
+  "dica": "Pausa a gravação e continua de onde parou."
+ },
+ {
+  "id": "importante",
+  "nome": "Importante",
+  "icone": "star",
+  "cor": "ouro",
+  "linhas": [
+   "Importante"
+  ],
+  "dica": "Marca que este ponto merece destaque na animação."
+ },
+ {
+  "id": "editar",
+  "nome": "Editar",
+  "icone": "scissors",
+  "cor": "coral",
+  "linhas": [
+   "Editar"
+  ],
+  "dica": "Marca o erro para cortar e volta ao começo da frase."
+ },
+ {
+  "id": "nao",
+  "nome": "Não parece eu",
+  "icone": "flag",
+  "cor": "lilas",
+  "linhas": [
+   "Não",
+   "parece eu"
+  ],
+  "dica": "Marca a frase para reescrever."
+ },
+ {
+  "id": "proximo",
+  "nome": "Próximo slide",
+  "icone": "chevron-right",
+  "cor": "laranja",
+  "linhas": [
+   "Próximo",
+   "slide"
+  ],
+  "dica": "Vai para o próximo slide, e o texto se posiciona nele."
+ },
+ {
+  "id": "anterior",
+  "nome": "Slide anterior",
+  "icone": "chevron-left",
+  "cor": "laranja",
+  "linhas": [
+   "Slide",
+   "anterior"
+  ],
+  "dica": "Volta um slide, e o texto se posiciona nele."
+ },
+ {
+  "id": "repetir",
+  "nome": "Repetir a frase",
+  "icone": "undo-2",
+  "cor": "pedra",
+  "linhas": [
+   "Repetir",
+   "frase"
+  ],
+  "dica": "Volta ao começo da frase, sem marcar erro."
+ },
+ {
+  "id": "comeco",
+  "nome": "Voltar ao começo",
+  "icone": "rotate-ccw",
+  "cor": "pedra",
+  "linhas": [
+   "Voltar ao",
+   "começo"
+  ],
+  "dica": "Volta ao começo do vídeo, sem gravar."
+ },
+ {
+  "id": "praticar",
+  "nome": "Praticar",
+  "icone": "play",
+  "cor": "verde",
+  "linhas": [
+   "Praticar"
+  ],
+  "dica": "O texto acompanha a voz, sem gravar."
+ },
+ {
+  "id": "texto",
+  "nome": "Soltar o texto",
+  "icone": "external-link",
+  "cor": "pedra",
+  "linhas": [
+   "Soltar",
+   "o texto"
+  ],
+  "dica": "Abre ou fecha a janela só com o texto."
+ },
+ {
+  "id": "trocar",
+  "nome": "Trocar texto e slide",
+  "icone": "arrow-left-right",
+  "cor": "pedra",
+  "linhas": [
+   "Trocar",
+   "telas"
+  ],
+  "dica": "Troca o que aparece na tela principal: texto ou slide."
+ },
+ {
+  "id": "esconder",
+  "nome": "Mostrar ou esconder o slide",
+  "icone": "eye-off",
+  "cor": "pedra",
+  "linhas": [
+   "Esconder",
+   "slide"
+  ],
+  "dica": "Mostra ou esconde o slide."
+ },
+ {
+  "id": "maior",
+  "nome": "Aumentar a letra",
+  "icone": "a-arrow-up",
+  "cor": "pedra",
+  "linhas": [
+   "Letra",
+   "maior"
+  ],
+  "dica": "Aumenta a letra do texto."
+ },
+ {
+  "id": "menor",
+  "nome": "Diminuir a letra",
+  "icone": "a-arrow-down",
+  "cor": "pedra",
+  "linhas": [
+   "Letra",
+   "menor"
+  ],
+  "dica": "Diminui a letra do texto."
+ },
+ {
+  "id": "cheia",
+  "nome": "Tela cheia",
+  "icone": "maximize",
+  "cor": "pedra",
+  "linhas": [
+   "Tela",
+   "cheia"
+  ],
+  "dica": "Entra e sai da tela cheia. Só no aplicativo."
+ },
+ {
+  "id": "tempo",
+  "nome": "Mostrador: tempo gravado",
+  "icone": "clock",
+  "cor": "preto",
+  "linhas": [
+   "Gravado"
+  ],
+  "dica": "Só mostra: o tempo deste vídeo.",
+  "mostra": true
+ },
+ {
+  "id": "dif",
+  "nome": "Mostrador: diferença do plano",
+  "icone": "gauge",
+  "cor": "preto",
+  "linhas": [
+   "do plano"
+  ],
+  "dica": "Só mostra: quanto você está à frente ou atrás do planejado.",
+  "mostra": true
+ },
+ {
+  "id": "fim",
+  "nome": "Mostrador: vai terminar em",
+  "icone": "hourglass",
+  "cor": "preto",
+  "linhas": [
+   "Termina em"
+  ],
+  "dica": "Só mostra: a previsão de duração do vídeo.",
+  "mostra": true
+ },
+ {
+  "id": "fora",
+  "nome": "Mostrador: fora do roteiro",
+  "icone": "route",
+  "cor": "preto",
+  "linhas": [
+   "Fora do",
+   "roteiro"
+  ],
+  "dica": "Só mostra: quanto tempo você improvisou.",
+  "mostra": true
+ },
+ {
+  "id": "slide",
+  "nome": "Mostrador: slide atual",
+  "icone": "presentation",
+  "cor": "preto",
+  "linhas": [
+   "Slide"
+  ],
+  "dica": "Só mostra: o slide atual e o total.",
+  "mostra": true
+ }
+]

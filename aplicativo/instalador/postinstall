@@ -1,0 +1,5 @@
+#!/bin/bash
+# Entrega o aplicativo ao usuário, para que ele consiga receber as próximas versões, e abre.
+A=/Applications/Teleprompter.app; Q="$(stat -f%Su /dev/console 2>/dev/null)"; xattr -dr com.apple.quarantine "$A" 2>/dev/null
+if [ -n "$Q" ] && [ "$Q" != root ]; then chown -R "$Q" "$A"; sudo -u "$Q" /usr/bin/open "$A" >/dev/null 2>&1; fi
+exit 0

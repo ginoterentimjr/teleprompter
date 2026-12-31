@@ -1,0 +1,42 @@
+name: Aplicativo do Mac
+on:
+  push:
+    branches: [main]
+    paths: ["aplicativo/**", ".github/workflows/aplicativo.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: aplicativo }
+jobs:
+  compilar:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+        working-directory: aplicativo
+      - name: Compilar
+        run: ./aplicativo/compilar.sh
+      - name: Provar o aplicativo
+        run: |
+          H="$HOME/Library/Application Support/com.apple.TCC/TCC.db"; for S in kTCCServiceSpeechRecognition kTCCServiceMicrophone kTCCServiceCamera; do for D in "$H" "/Library/Application Support/com.apple.TCC/TCC.db"; do sudo sqlite3 "$D" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags) VALUES('$S','br.com.ginoterentim.teleprompter',0,2,3,1,'UNUSED',0);" || true; done; done
+          defaults write com.apple.assistant.support "Dictation Enabled" -bool true; defaults write com.apple.HIToolbox AppleDictationAutoEnable -int 1 || true
+          ditto aplicativo/build/Teleprompter.app /Applications/Teleprompter.app
+          TP_VOZ=Luciana perl -e 'alarm 240; exec @ARGV' /Applications/Teleprompter.app/Contents/MacOS/Teleprompter --use-fake-ui-for-media-stream --use-fake-device-for-media-stream --teste="$PWD/aplicativo/fotos" || { cat aplicativo/fotos/resultado.txt; exit 1; }
+      - name: Provar a atualização
+        run: ./aplicativo/provar-atualizacao.sh
+      - name: Empacotar
+        run: ./aplicativo/pacote.sh
+      - name: Provar o instalador
+        run: |
+          rm -rf /Applications/Teleprompter.app; sudo installer -pkg aplicativo/dist/Teleprompter.pkg -target /; sleep 6; pgrep -x Teleprompter && codesign --verify --deep --strict /Applications/Teleprompter.app && [ ! -f /Applications/Teleprompter.app/Contents/Resources/app/teste.js ]; screencapture -x aplicativo/fotos/instalado.png || true; pkill -x Teleprompter
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: conferencia, path: "aplicativo/fotos*/*", retention-days: 5, if-no-files-found: ignore }
+      - name: Publicar, se a versão for nova
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd aplicativo; V=$(node -p "require('./homologado.json').versao"); if gh release view "v$V" >/dev/null 2>&1; then echo "A $V já está publicada."; exit 0; fi
+          gh release create "v$V" dist/Teleprompter.pkg dist/Teleprompter.dmg dist/Teleprompter.zip dist/Teleprompter.streamDeckPlugin dist/versao.json --title "Teleprompter $V" --notes-file dist/notas.md --latest

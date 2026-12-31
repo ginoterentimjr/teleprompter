@@ -1,0 +1,22 @@
+{
+ "versoes": [
+  {
+   "v": "1.0.0",
+   "data": "2026-12-31",
+   "titulo": "Primeira versão numerada, igual na web e no aplicativo do Mac.",
+   "itens": [
+    "Texto que acompanha a voz, com slides que trocam na hora certa.",
+    "Gravação em qualidade de estúdio, com teste de microfone, laudo do áudio e regravação de um trecho.",
+    "Câmera com aviso de luz e monitor na tela.",
+    "Importante, Editar e Não parece eu durante a gravação.",
+    "Texto e slide em janelas próprias, para outro monitor ou para o teleprompter.",
+    "Setas de vidro no slide e passador de slides que move o texto junto.",
+    "iPhone como tela ou como controle na mão.",
+    "Painel de tempo: real, planejado, fora do roteiro e total do curso.",
+    "Material bruto e editado, transcrição, legenda e highlights.",
+    "Stream Deck e pedal da Elgato: 21 teclas com as mesmas cores da tela e o tempo ao vivo.",
+    "No aplicativo: menus do Mac, texto direto no monitor escolhido e aviso de versão nova."
+   ]
+  }
+ ]
+}

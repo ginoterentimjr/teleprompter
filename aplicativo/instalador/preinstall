@@ -1,0 +1,3 @@
+#!/bin/bash
+# Fecha a versão aberta antes de trocar.
+pkill -x Teleprompter 2>/dev/null; sleep 1; rm -rf /Applications/Teleprompter.app; exit 0

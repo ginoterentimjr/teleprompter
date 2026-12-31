@@ -1,0 +1,1 @@
+{"name":"teleprompter","private":true,"productName":"Teleprompter","description":"Teleprompter Gino Terentim","author":"Gino Terentim","devDependencies":{"@electron/packager":"20.3.1","@elgato/cli":"*","electron":"45.8.3","esbuild":"*","ws":"*"}}

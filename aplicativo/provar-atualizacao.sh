@@ -1,0 +1,9 @@
+#!/bin/bash
+# Finge uma versão 9.9.9 publicada e confere se o aplicativo avisa, baixa, troca e volta a abrir.
+set -euo pipefail; cd "$(dirname "$0")"; T=$(mktemp -d); N="$T/n/Teleprompter.app"; ID=br.com.ginoterentim.teleprompter; ditto build/Teleprompter.app "$N"; ditto build/Teleprompter.app "$T/instalado/Teleprompter.app"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 9.9.9" "$N/Contents/Info.plist"; node -e "const f='$N/Contents/Resources/app/homologado.json',fs=require('fs'),j=JSON.parse(fs.readFileSync(f));j.versao='9.9.9';fs.writeFileSync(f,JSON.stringify(j))"
+codesign --force --sign - --identifier "$ID" --requirements "=designated => identifier \"$ID\"" "$N"; mkdir "$T/www"; ditto -c -k --keepParent "$N" "$T/www/Teleprompter.zip"
+echo "{\"versao\":\"9.9.9\",\"itens\":[\"Prova da atualização\"],\"sha256\":\"$(shasum -a 256 "$T/www/Teleprompter.zip" | cut -d' ' -f1)\",\"zip\":\"http://127.0.0.1:8099/Teleprompter.zip\"}" > "$T/www/versao.json"
+(cd "$T/www" && python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1) & S=$!; trap 'kill $S 2>/dev/null || true; pkill -x Teleprompter || true' EXIT; sleep 1
+TP_REL=http://127.0.0.1:8099/versao.json TP_ATUALIZA=1 perl -e 'alarm 200; exec @ARGV' "$T/instalado/Teleprompter.app/Contents/MacOS/Teleprompter" --use-fake-ui-for-media-stream --use-fake-device-for-media-stream --teste="$PWD/fotos-atualizacao" | grep -v "^ok" || true
+for i in $(seq 40); do V=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$T/instalado/Teleprompter.app/Contents/Info.plist" 2>/dev/null || true); if [ "$V" = 9.9.9 ] && pgrep -x Teleprompter >/dev/null; then codesign --verify --deep --strict "$T/instalado/Teleprompter.app"; echo "ok    Atualizou sozinho para 9.9.9 e voltou a abrir"; exit 0; fi; sleep 1; done; echo "FALHA a atualização não terminou ($V)"; exit 1
