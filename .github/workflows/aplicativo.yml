@@ -21,7 +21,8 @@ jobs:
         run: ./aplicativo/compilar.sh
       - name: Provar o aplicativo
         run: |
-          H="$HOME/Library/Application Support/com.apple.TCC/TCC.db"; for S in kTCCServiceSpeechRecognition kTCCServiceMicrophone kTCCServiceCamera; do for D in "$H" "/Library/Application Support/com.apple.TCC/TCC.db"; do sudo sqlite3 "$D" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags) VALUES('$S','br.com.ginoterentim.teleprompter',0,2,3,1,'UNUSED',0);" || true; done; done
+          H="$HOME/Library/Application Support/com.apple.TCC/TCC.db"; for S in kTCCServiceSpeechRecognition kTCCServiceMicrophone kTCCServiceCamera; do for D in "$H" "/Library/Application Support/com.apple.TCC/TCC.db"; do sudo sqlite3 "$D" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags) VALUES('$S','br.com.ginoterentim.teleprompter',0,2,3,1,'UNUSED',0);" || true; done; done; killall tccd || true
+          (for i in $(seq 100); do osascript -e 'tell application "System Events" to tell process "UserNotificationCenter" to click (first button of window 1 whose name is in {"OK","Allow","Permitir"})' >/dev/null 2>&1; sleep 2; done) &
           defaults write com.apple.assistant.support "Dictation Enabled" -bool true; defaults write com.apple.HIToolbox AppleDictationAutoEnable -int 1 || true
           ditto aplicativo/build/Teleprompter.app /Applications/Teleprompter.app
           TP_VOZ=Luciana perl -e 'alarm 240; exec @ARGV' /Applications/Teleprompter.app/Contents/MacOS/Teleprompter --use-fake-ui-for-media-stream --use-fake-device-for-media-stream --teste="$PWD/aplicativo/fotos" || { cat aplicativo/fotos/resultado.txt; exit 1; }
@@ -31,7 +32,7 @@ jobs:
         run: ./aplicativo/pacote.sh
       - name: Provar o instalador
         run: |
-          rm -rf /Applications/Teleprompter.app; sudo installer -pkg aplicativo/dist/Teleprompter.pkg -target /; sleep 6; pgrep -x Teleprompter && codesign --verify --deep --strict /Applications/Teleprompter.app && [ ! -f /Applications/Teleprompter.app/Contents/Resources/app/teste.js ]; screencapture -x aplicativo/fotos/instalado.png || true; pkill -x Teleprompter
+          rm -rf /Applications/Teleprompter.app; sudo installer -pkg aplicativo/dist/Teleprompter.pkg -target /; sleep 6; pgrep -x Teleprompter && codesign --verify --deep --strict /Applications/Teleprompter.app && [ ! -f /Applications/Teleprompter.app/Contents/Resources/app/teste.js ]; screencapture -x aplicativo/fotos/instalado.png || true; for f in instalado 04-estudio; do sips -Z 1000 -s format jpeg -s formatOptions 45 aplicativo/fotos/$f.png --out /tmp/$f.jpg >/dev/null && echo "FOTO $f $(base64 -i /tmp/$f.jpg | tr -d '\n')"; done; pkill -x Teleprompter
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: conferencia, path: "aplicativo/fotos*/*", retention-days: 5, if-no-files-found: ignore }
