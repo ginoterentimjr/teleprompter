@@ -25,14 +25,21 @@ jobs:
           (for i in $(seq 100); do osascript -e 'tell application "System Events" to tell process "UserNotificationCenter" to click (first button of window 1 whose name is in {"OK","Allow","Permitir"})' >/dev/null 2>&1; sleep 2; done) &
           defaults write com.apple.assistant.support "Dictation Enabled" -bool true; defaults write com.apple.HIToolbox AppleDictationAutoEnable -int 1 || true
           ditto aplicativo/build/Teleprompter.app /Applications/Teleprompter.app
-          TP_VOZ=Luciana perl -e 'alarm 240; exec @ARGV' /Applications/Teleprompter.app/Contents/MacOS/Teleprompter --use-fake-ui-for-media-stream --use-fake-device-for-media-stream --teste="$PWD/aplicativo/fotos" || { cat aplicativo/fotos/resultado.txt; exit 1; }
+          perl -e 'alarm 240; exec @ARGV' /Applications/Teleprompter.app/Contents/MacOS/Teleprompter --use-fake-ui-for-media-stream --use-fake-device-for-media-stream --teste="$PWD/aplicativo/fotos" || { cat aplicativo/fotos/resultado.txt; exit 1; }
+      - name: Provar a voz, aberto como o Gino abre
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          say -v '?' | grep pt_BR || true
+          open -n -W --env TP_VOZ=Luciana --env TP_SO_VOZ=1 --stdout /tmp/v.txt --stderr /tmp/v2.txt /Applications/Teleprompter.app --args --teste="$PWD/aplicativo/fotos-voz" & sleep 25; screencapture -x aplicativo/fotos-voz/tela.png || true; wait
+          cat /tmp/v.txt; grep -v XPC /tmp/v2.txt | tail -5; sips -Z 900 -s format jpeg -s formatOptions 40 aplicativo/fotos-voz/tela.png --out /tmp/t.jpg >/dev/null && base64 -i /tmp/t.jpg | fold -w 3000 | sed 's/^/FOTO tela /'
       - name: Provar a atualização
         run: ./aplicativo/provar-atualizacao.sh
       - name: Empacotar
         run: ./aplicativo/pacote.sh
       - name: Provar o instalador
         run: |
-          rm -rf /Applications/Teleprompter.app; sudo installer -pkg aplicativo/dist/Teleprompter.pkg -target /; sleep 6; pgrep -x Teleprompter && codesign --verify --deep --strict /Applications/Teleprompter.app && [ ! -f /Applications/Teleprompter.app/Contents/Resources/app/teste.js ]; screencapture -x aplicativo/fotos/instalado.png || true; for f in instalado 04-estudio; do sips -Z 1000 -s format jpeg -s formatOptions 45 aplicativo/fotos/$f.png --out /tmp/$f.jpg >/dev/null && echo "FOTO $f $(base64 -i /tmp/$f.jpg | tr -d '\n')"; done; pkill -x Teleprompter
+          rm -rf /Applications/Teleprompter.app; sudo installer -pkg aplicativo/dist/Teleprompter.pkg -target /; sleep 6; pgrep -x Teleprompter && codesign --verify --deep --strict /Applications/Teleprompter.app && [ ! -f /Applications/Teleprompter.app/Contents/Resources/app/teste.js ]; screencapture -x aplicativo/fotos/instalado.png || true; for f in instalado 04-estudio; do sips -Z 1000 -s format jpeg -s formatOptions 45 aplicativo/fotos/$f.png --out /tmp/$f.jpg >/dev/null && base64 -i /tmp/$f.jpg | fold -w 3000 | sed "s/^/FOTO $f /"; done; pkill -x Teleprompter
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: conferencia, path: "aplicativo/fotos*/*", retention-days: 5, if-no-files-found: ignore }

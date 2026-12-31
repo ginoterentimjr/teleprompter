@@ -8,3 +8,7 @@ Portal de aulas com teleprompter que acompanha a voz, troca o slide na hora cert
 - As gravações nunca vêm para cá: ficam no navegador e na pasta escolhida no computador.
 
 Bibliotecas: PDF.js (Apache 2.0), PeerJS (MIT) e qrcode-generator (MIT).
+
+## Aplicativo do Mac
+
+Baixe em [Releases](https://github.com/ginoterentimjr/teleprompter/releases/latest). Como funciona: [aplicativo/LEIA-ME.md](aplicativo/LEIA-ME.md).
