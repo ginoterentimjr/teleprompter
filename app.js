@@ -197,7 +197,7 @@ function troca(m){modo=m;for(const b of document.querySelectorAll('[data-m]'))b.
 /* ---- player: um estado por vez, com o rótulo do que o botão faz ---- */
 const estado=()=>G?(G.pausa?'pausa':'grava'):ouvindo?'pratica':'livre';let eAnt='';
 function rotulos(){const e=estado(),k=e+(pos>0&&pos<ws.length);if(k===eAnt)return;eAnt=k;document.body.dataset.est=e;manda('est');$('estado').textContent={livre:'Pronto para gravar',pratica:'Praticando, sem gravar',grava:'Gravando',pausa:'Gravação pausada'}[e];$('tg').hidden=!G;$('lg').textContent={livre:pos>0&&pos<ws.length?'Gravar daqui':'Gravar',pratica:'Gravar',grava:'Pausar',pausa:'Continuar'}[e];
- $('ouvir').lastChild.textContent=G?'Concluir':ouvindo?'Parar':'Praticar';icone($('ouvir'),G||ouvindo?'square':'play');$('descarta').hidden=!G;$('ini').hidden=!G&&!(pos>0&&pos<ws.length);$('ini').lastChild.textContent=G?'Recomeçar':'Gravar do começo';pintaSol()}
+ $('ouvir').lastChild.textContent=G?'Concluir':ouvindo?'Parar':'Praticar';icone($('ouvir'),G||ouvindo?'square':'play');$('descarta').hidden=!G;$('ini').hidden=false;$('ini').lastChild.textContent=G?'Recomeçar':'Gravar do começo';pintaSol()}
 const errei=()=>G&&!G.pausa?marca('corte'):frase(-1);
 /* os dois botões em uma janela que fica por cima das outras */
 let janB=null;async function soltaB(){if(janB&&!janB.closed)return janB.focus();let w;try{w=window.documentPictureInPicture?await documentPictureInPicture.requestWindow({width:440,height:240}):null}catch{}w??=open('','tpmarcas','popup,width=440,height=280');if(!w)return aviso('O Chrome bloqueou a janela. Clique no ícone de janela bloqueada, no fim da barra de endereço, permita e tente de novo.',14000);
@@ -333,6 +333,8 @@ $('editar').onclick=()=>{if(G)return aviso('Conclua a gravação antes de editar
 $('salvaE').onclick=()=>{const t=$('cx').value.trim();if(!blocos(t).length)return aviso('O texto precisa de pelo menos uma cena, com # no começo da linha.');LS.s(ch('ed'),t);$('dE').close();monta()};
 $('volta').onclick=async()=>{if(!await confirma('Voltar ao texto original?','As mudanças que você fez neste roteiro serão perdidas.','Voltar ao original','Manter o meu texto'))return;LS.x(ch('ed'));$('dE').close();monta()};
 rotMic();if(Mic.sel)Mic.lista().then(l=>l.some(d=>d.label)&&Mic.acha().then(d=>rotMic(!d))).catch(()=>{});
+/* versão nova publicada: avisa e deixa atualizar com um clique, nunca durante uma gravação */
+{const meu=document.querySelector('script[src*="app.js"]')?.getAttribute('src');let ult=0;const ve=async()=>{if(G||abrindo||$('nova')||Date.now()-ult<60000)return;ult=Date.now();try{const h=await(await fetch(location.pathname+'?n='+Date.now(),{cache:'no-store'})).text(),n=h.match(/app\.js\?v=\w+/)?.[0];if(n&&meu&&!meu.includes(n)){const b=el('button','','Há uma versão nova. Clique para atualizar');b.id='nova';b.onclick=()=>{if(G)return aviso('Conclua a gravação antes de atualizar.');location.reload()};document.body.append(b)}}catch{}};setTimeout(ve,1500);setInterval(ve,120000);addEventListener('focus',ve);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ve()})}
 addEventListener('resize',ajeita);addEventListener('beforeunload',e=>{if(G)e.preventDefault()});
 /* ---- entrada ---- */
 /* além do navegador, a chave vai para o gerenciador de senhas: vale nos outros aparelhos com a mesma conta */

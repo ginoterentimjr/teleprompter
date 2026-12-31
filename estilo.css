@@ -120,3 +120,4 @@ dialog.med{width:min(720px,94vw)}#bMic{display:flex;align-items:center;gap:8px;a
 .so.pisca::after{content:'';position:fixed;inset:0;border:10px solid var(--fc);animation:some 1s forwards;pointer-events:none}@keyframes some{to{opacity:0}}
 body:not(.foco) #solT,.foco.inverte #solT{left:14px}.foco.inverte #solT{top:58px}.so nav:hover{opacity:1;pointer-events:auto}
 #estudio .play #ini{width:94px;min-width:94px!important;max-width:none}@media(max-width:1330px){#estudio .play #ini{width:80px;min-width:80px!important}}
+#nova{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);background:var(--or);color:#fff;border:0;border-radius:99px;padding:10px 22px;font-weight:700;box-shadow:0 8px 26px #000a}[data-est=grava] #nova,[data-est=pausa] #nova{display:none}
