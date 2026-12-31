@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.6.0",
+   "data": "2026-12-31",
+   "titulo": "Grave, clique em Processar áudio e acompanhe a produção.",
+   "itens": [
+    "O botão Processar áudio entrega a gravação ao Claude, que começa a produzir o vídeo na hora. Aparece ao concluir a gravação e em Gravações.",
+    "A aba Produção mostra cada vídeo com barra de progresso, percentual, o que está sendo feito e a previsão de término.",
+    "O cronograma traz as etapas e os marcos, com o tempo previsto e o real de cada um.",
+    "No Studio, a ligação com o Claude é feita uma vez, na aba Produção. Pela Web, o Studio abre e pede a sua confirmação antes de enviar."
+   ]
+  },
+  {
    "v": "1.5.0",
    "data": "2026-12-31",
    "titulo": "O editado não corta mais palavras.",
