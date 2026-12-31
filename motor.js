@@ -2,7 +2,10 @@
 const Motor=(()=>{
 const NUM={'0':'zero','1':'um','2':'dois','3':'tres','4':'quatro','5':'cinco','6':'seis','7':'sete','8':'oito','9':'nove','10':'dez','12':'doze','22':'vinte e dois','24':'vinte e quatro','70':'setenta','120':'cento e vinte','60':'sessenta','30':'trinta','50':'cinquenta','40':'quarenta','200':'duzentos','r$':'reais','%':'por cento'};
 const limpa=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-function ouvidas(t){const o=[];for(let w of t.toLowerCase().replace(/r\$/g,' reais ').replace(/%/g,' por cento ').split(/[\s,.;:!?-]+/)){if(!w)continue;const n=NUM[w];(n?n.split(' '):[w]).forEach(x=>{x=limpa(x);if(x)o.push(x)})}return o}
+/* o reconhecimento escreve números em algarismos; o roteiro, por extenso */
+const U='zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove'.split(' '),D='_ _ vinte trinta quarenta cinquenta sessenta setenta oitenta noventa'.split(' '),C='_ cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos'.split(' ');
+function extenso(n){if(n<20)return U[n];if(n<100)return D[n/10|0]+(n%10?' e '+U[n%10]:'');if(n===100)return'cem';if(n<1000)return C[n/100|0]+(n%100?' e '+extenso(n%100):'');const m=n/1000|0,r=n%1000;return(m>1?U[m]+' ':'')+'mil'+(r?(r<100||r%100===0?' e ':' ')+extenso(r):'')}
+function ouvidas(t){const o=[];for(let w of t.toLowerCase().replace(/r\$/g,' reais ').replace(/%/g,' por cento ').split(/[\s,.;:!?-]+/)){if(!w)continue;const n=NUM[w]||(/^\d{1,4}$/.test(w)?extenso(+w):null);(n?n.split(' '):[w]).forEach(x=>{x=limpa(x);if(x)o.push(x)})}return o}
 const cacheP=new Map();function parecido(a,b){if(a===b)return 1;if(Math.abs(a.length-b.length)>2||a.length<4||b.length<4)return 0;const k=a+' '+b;let r=cacheP.get(k);if(r===undefined){if(cacheP.size>2e5)cacheP.clear();r=calcula(a,b);cacheP.set(k,r)}return r}
 function calcula(a,b){const m=Math.min(a.length,b.length),M=Math.max(a.length,b.length);if(m<4)return 0;
  if(a.slice(0,m-1)===b.slice(0,m-1)&&M-m<=2)return .8;
