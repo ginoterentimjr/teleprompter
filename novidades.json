@@ -1,6 +1,16 @@
 {
  "versoes": [
   {
+   "v": "1.1.0",
+   "data": "2026-12-31",
+   "titulo": "Escolha por onde você ouve.",
+   "itens": [
+    "Saída de som: escolha e teste a caixa, o fone ou o monitor, como já fazia com o microfone e a câmera (tecla O).",
+    "A escolha vale para o teste do microfone, as gravações, o material editado, a aprovação e os cortes, e fica salva.",
+    "Se a saída for desligada, o som passa para a do computador e você é avisado."
+   ]
+  },
+  {
    "v": "1.0.1",
    "data": "2026-12-31",
    "titulo": "Web e Studio, com a pasta do Dropbox no Mac.",

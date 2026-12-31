@@ -35,7 +35,7 @@ const espera=ms=>new Promise(k=>setTimeout(k,ms)),clica=q=>{const b=typeof q==='
 async function nav(q){if(document.body.dataset.est==='grava'||document.body.dataset.est==='pausa')return aviso('Conclua ou descarte a gravação antes de sair.');const t=()=>document.body.dataset.tela;if(q==='estudio')return t()==='estudio'||ultimo();if(t()==='estudio'){clica('#voltar');await espera(60)}if(q==='portal')return clica('#vPortal');if(t()==='portal'){(ultA&&[...document.querySelectorAll('.acard strong')].find(x=>x.textContent===ultA)?.closest('button')||document.querySelector('.acard:not(.nova)'))?.click();await espera(120)}clica(`[data-aba=${q}]`)}
 let ultA='';const ultimo=async()=>{if(document.body.dataset.tela!=='portal'){clica('#vPortal');await espera(200)}clica('#continuar')};
 async function faz(o){if(o.nav){await nav(o.nav);await espera(80)}if(o.video){await nav('videos');await espera(80);[...document.querySelectorAll('#cards [data-v]')].find(b=>+b.dataset.v===o.video)?.click()}
- if(o.clica)clica('#'+o.clica);if(o.s)clica(`[data-s=${o.s}]`);if(o.j)clica(`[data-j=${o.j}]`);if(o.tecla)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:o.tecla,bubbles:true,cancelable:true}))}
+ if(o.sai)clica('#menu .bsai');if(o.clica)clica('#'+o.clica);if(o.s)clica(`[data-s=${o.s}]`);if(o.j)clica(`[data-j=${o.j}]`);if(o.tecla)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:o.tecla,bubbles:true,cancelable:true}))}
 
 /* ---- barra do aplicativo ---- */
 const ic=n=>`<svg><use href="#i-${n}"/></svg>`,AB=[['portal','grid-3x3','Aulas'],['videos','file-text','Roteiros'],['estudio','mic','Estúdio'],['grav','headphones','Gravações'],['apr','check','Aprovação'],['cor','scissors','Cortes'],['mat','presentation','Materiais']];
