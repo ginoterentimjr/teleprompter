@@ -1,6 +1,15 @@
 {
  "versoes": [
   {
+   "v": "1.12.2",
+   "data": "2027-01-01",
+   "titulo": "Sem internet, o pedido segue sozinho.",
+   "itens": [
+    "Se o computador não conseguir falar com o servidor, o pedido de produção fica guardado e é enviado sozinho quando a conexão voltar.",
+    "A mensagem diz qual é o problema: sem internet, internet lenta ou servidor sem resposta."
+   ]
+  },
+  {
    "v": "1.12.1",
    "data": "2027-01-01",
    "titulo": "Ajustes nos cartões.",
