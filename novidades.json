@@ -1,6 +1,16 @@
 {
  "versoes": [
   {
+   "v": "1.11.1",
+   "data": "2027-01-01",
+   "titulo": "O cronograma guarda a versão 1 e mostra a versão 2 depois dela.",
+   "itens": [
+    "O que já foi feito fica no gráfico. Cada rodada de ajustes entra em seguida, como versão nova, com as próprias etapas.",
+    "O gráfico rola para o lado e abre no momento atual.",
+    "A barra não passa mais da borda do cartão."
+   ]
+  },
+  {
    "v": "1.11.0",
    "data": "2027-01-01",
    "titulo": "Os seus ajustes têm barra própria.",
