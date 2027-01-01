@@ -1,6 +1,15 @@
 {
  "versoes": [
   {
+   "v": "1.14.2",
+   "data": "2027-01-01",
+   "titulo": "Sem notícia, a barra para.",
+   "itens": [
+    "Se o Claude ficar mais de 4 minutos sem avisar, a porcentagem e a previsão congelam no último número, em vez de continuar subindo por estimativa.",
+    "O alerta “Sem notícia” aparece depois de 4 minutos. Antes, só aparecia depois de 40."
+   ]
+  },
+  {
    "v": "1.14.1",
    "data": "2027-01-01",
    "titulo": "A mesma playlist, de um vídeo para o outro.",
