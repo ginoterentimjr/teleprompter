@@ -1,6 +1,18 @@
 {
  "versoes": [
   {
+   "v": "1.9.1",
+   "data": "2027-01-01",
+   "titulo": "A produção continua sozinha depois da sua resposta.",
+   "itens": [
+    "Cada vídeo segue uma máquina de estado: gravado, em produção, aguardando você, filme pronto, aprovado e publicado. Nenhuma etapa é pulada.",
+    "Cada resposta sua vira uma mensagem numa fila. Ela só sai quando o Claude confirma que tratou.",
+    "Se o Claude está trabalhando, ele lê a mensagem. Se não há ninguém, o teleprompter acorda o Claude na hora e tenta de novo se for preciso. Falta só ligar ao Claude uma vez.",
+    "A aprovação dos trechos fecha a etapa no mesmo instante.",
+    "Sem internet, a resposta fica guardada no aparelho e segue sozinha quando a conexão volta."
+   ]
+  },
+  {
    "v": "1.9.0",
    "data": "2026-12-31",
    "titulo": "Um sino com tudo o que espera você, e a produção começa no clique.",
