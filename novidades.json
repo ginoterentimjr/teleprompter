@@ -1,6 +1,15 @@
 {
  "versoes": [
   {
+   "v": "1.10.2",
+   "data": "2027-01-01",
+   "titulo": "A porcentagem da produção anda o tempo todo.",
+   "itens": [
+    "Entre um aviso e outro do Claude, a porcentagem da etapa e a do vídeo seguem o ritmo do trabalho.",
+    "A tela diz há quanto tempo foi o último aviso e quando o número é uma estimativa."
+   ]
+  },
+  {
    "v": "1.10.1",
    "data": "2027-01-01",
    "titulo": "Pedido de vídeo guardado e um botão para começar na hora.",

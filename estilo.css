@@ -254,3 +254,4 @@ dialog.mar{width:min(860px,94vw)}.mar .obs{margin:4px 0 12px}.mrf{display:flex;f
 .pd{background:var(--pan);border:1px solid var(--ln);border-left:4px solid var(--or);border-radius:14px;padding:16px 18px;margin-bottom:12px}.pd[data-s=tratado]{border-left-color:#5E8F4C}.pdt{display:flex;gap:12px;align-items:flex-start}.pdt svg{width:22px;height:22px;flex:none;margin-top:2px}.pdt strong{flex:1;font-weight:600;line-height:1.45;overflow-wrap:anywhere}.pdt .chi{flex:none}.pdr{margin:10px 0 4px;line-height:1.55}.pd>button{margin-top:10px}
 .nv{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}.nv p{margin:2px 0 10px;line-height:1.5}.nv .nvh{color:var(--mu)}
 .pdq{margin:4px 0 0 34px;font-size:14px}
+.pnt{margin:2px 0 8px;font-size:14px}.pnt:empty{display:none}
