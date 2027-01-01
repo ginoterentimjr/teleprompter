@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+ "v": "1.14.0",
+ "data": "2027-01-01",
+ "titulo": "Sinopse, thumbnail e playlist antes de publicar.",
+ "itens": [
+  "Cada vídeo chega com uma sinopse própria, escrita como a de um episódio de série. Você pode mudar e salvar sem publicar.",
+  "A thumbnail fica pronta antes da publicação. Aprove ou peça uma alteração na aba Publicação ou na própria janela de publicar.",
+  "Na hora de publicar, escolha uma playlist que já existe no seu canal, crie uma nova com o nome que quiser, ou deixe o vídeo fora de playlists.",
+  "O sino avisa quando a thumbnail e a sinopse de um vídeo estão prontas para você ver."
+ ]
+},
+{
  "v": "1.13.0",
  "data": "2027-01-01",
  "titulo": "Cenário atrás de você, com ou sem fundo verde.",
