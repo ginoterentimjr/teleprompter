@@ -1,6 +1,20 @@
 {
  "versoes": [
   {
+   "v": "1.12.0",
+   "data": "2027-01-01",
+   "titulo": "Sua câmera entra no filme, e o filme vai para o YouTube com o link guardado.",
+   "itens": [
+    "Câmera e trecho são dois botões. Cinza: desligada. Verde: ativa. Vermelho: trecho em andamento. No celular fica o Selecionar trecho.",
+    "Selecionar não é aprovar. Cada trecho vai para a aba Validação, onde você vê, acerta o começo e o fim e decide. A gravação inteira continua guardada.",
+    "Os trechos gerados também mostram onde entram no vídeo, e você pode ajustar o começo e o fim.",
+    "Na aba Publicação, o filme aprovado vai para o YouTube como não listado, na playlist da disciplina. O link fica ali, com o botão Copiar link.",
+    "Um vídeo nunca sobe duas vezes: pedir de novo atualiza o que já existe.",
+    "Configurações num lugar só, iguais em todos os aparelhos. O que depende do equipamento fica em cada um.",
+    "Cada cartão mostra em que passo o vídeo está e qual é a próxima ação."
+   ]
+  },
+  {
    "v": "1.11.1",
    "data": "2027-01-01",
    "titulo": "O cronograma guarda a versão 1 e mostra a versão 2 depois dela.",
