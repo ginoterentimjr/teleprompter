@@ -1,6 +1,16 @@
 {
  "versoes": [
   {
+   "v": "1.14.4",
+   "data": "2027-01-01",
+   "titulo": "Você sempre sabe qual vídeo está gravando.",
+   "itens": [
+    "O número e o título do vídeo abrem o texto, também na janela solta e no celular. O número fica na barra de cima e aparece na contagem 3, 2, 1.",
+    "Se o vídeo já tem gravação, o teleprompter pergunta antes de gravar de novo.",
+    "Ao abrir o menu na tela cheia, os botões do texto não ficam mais por cima dele."
+   ]
+  },
+  {
    "v": "1.14.3",
    "data": "2027-01-01",
    "titulo": "Roteiros novos dos Vídeos 5 a 8.",
