@@ -1,11 +1,11 @@
 {
  "versoes": [
   {
-   "v": "1.8.1",
+   "v": "1.8.2",
    "data": "2026-12-31",
    "titulo": "Roteiros do 3 ao 8 no tom de quem aprende junto.",
    "itens": [
-    "Os textos dos Vídeos 3 a 8 foram reescritos: saíram \"a gente\" e os pedidos em tom de ordem, e entrou o nós.",
+    "Os textos dos Vídeos 3 a 8 foram reescritos: saíram os pedidos em tom de ordem. Entrou o nós, com alguns \"a gente\" onde soa melhor.",
     "Nas atividades, agora é vamos pausar, vamos calcular, vamos comparar.",
     "Os slides e os números continuam os mesmos.",
     "Se o Studio não abrir ao clicar em Processar áudio, a tela agora avisa que o pedido ficou guardado e diz o que fazer."
