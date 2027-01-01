@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.16.0",
+   "data": "2027-01-01",
+   "titulo": "Stream Deck Neo e Stream Deck XL, cada um com a sua página.",
+   "itens": [
+    "Em Configurações, o item agora se chama Stream Deck e tem dois subitens: Neo, com 8 teclas, e XL, com 32.",
+    "O XL traz a ferramenta inteira: gravar e marcar, câmera e som, slides, tamanho da letra, celular, tela cheia e os mostradores do tempo.",
+    "Cada tecla tem um desenho próprio e animado. São 24 desenhos novos só na página do XL.",
+    "Cada aparelho tem o seu botão Configurar. Apertar de novo devolve só as teclas daquele aparelho à configuração inicial."
+   ]
+  },
+  {
    "v": "1.15.0",
    "data": "2027-01-01",
    "titulo": "Cortes para as redes e o Stream Deck Neo.",
