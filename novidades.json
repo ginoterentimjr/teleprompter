@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.8.0",
+   "data": "2026-12-31",
+   "titulo": "Você aprova os seus trechos antes de o filme ser montado.",
+   "itens": [
+    "Na aba Aprovação, os trechos em que a sua imagem aparece chegam primeiro, um a um, com a fala e o minuto em que entram.",
+    "Em cada um, você aprova, pede para gerar de novo ou descarta. Ao pedir de novo, pode contar o que não ficou bom.",
+    "Os trechos refeitos voltam para a sua aprovação. Os que você já aprovou continuam aprovados.",
+    "Onde você não aparecer, o filme usa cenas da história, com a sua voz igual."
+   ]
+  },
+  {
    "v": "1.7.0",
    "data": "2026-12-31",
    "titulo": "O que você gravou aparece em qualquer aparelho.",
