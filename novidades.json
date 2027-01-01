@@ -1,32 +1,41 @@
 {
  "versoes": [
   {
- "v": "1.14.0",
- "data": "2027-01-01",
- "titulo": "Sinopse, thumbnail e playlist antes de publicar.",
- "itens": [
-  "Cada vídeo chega com uma sinopse própria, escrita como a de um episódio de série. Você pode mudar e salvar sem publicar.",
-  "A thumbnail fica pronta antes da publicação. Aprove ou peça uma alteração na aba Publicação ou na própria janela de publicar.",
-  "Na hora de publicar, escolha uma playlist que já existe no seu canal, crie uma nova com o nome que quiser, ou deixe o vídeo fora de playlists.",
-  "O sino avisa quando a thumbnail e a sinopse de um vídeo estão prontas para você ver."
- ]
-},
-{
- "v": "1.13.0",
- "data": "2027-01-01",
- "titulo": "Cenário atrás de você, com ou sem fundo verde.",
- "itens": [
-  "Em Configurações, Cenário, ou na janela da câmera, você escolhe o que aparece atrás de você. O cenário já sai gravado no vídeo.",
-  "Estúdio da Aula Magna em novo ângulo, de frente. A televisão mostra o nome da disciplina aberta, ou o texto que você escrever.",
-  "Mais sete cenários, o desfoque do ambiente e a opção de usar a sua própria imagem.",
-  "Tenho um fundo verde atrás de mim: o recorte passa a ser pela cor, e o aplicativo avisa se o tecido está mal iluminado ou não aparece.",
-  "Sem fundo verde, o recorte segue a sua silhueta.",
-  "Ajuste fino: desfoque, aproximação e posição do cenário, recorte e maciez da borda.",
-  "Sem cenário, a câmera grava exatamente como antes.",
-  "As Configurações abertas dentro do estúdio voltam a mostrar o título e a primeira aba."
- ]
-},
-{
+   "v": "1.14.1",
+   "data": "2027-01-01",
+   "titulo": "A mesma playlist, de um vídeo para o outro.",
+   "itens": [
+    "Ao publicar, a playlist que você criou em outro vídeo já aparece como “Mesma playlist do Vídeo 1”, escolhida para você.",
+    "A lista de playlists se atualiza sozinha quando a janela abre, e há um botão Atualizar ao lado dela."
+   ]
+  },
+  {
+   "v": "1.14.0",
+   "data": "2027-01-01",
+   "titulo": "Sinopse, thumbnail e playlist antes de publicar.",
+   "itens": [
+    "Cada vídeo chega com uma sinopse própria, escrita como a de um episódio de série. Você pode mudar e salvar sem publicar.",
+    "A thumbnail fica pronta antes da publicação. Aprove ou peça uma alteração na aba Publicação ou na própria janela de publicar.",
+    "Na hora de publicar, escolha uma playlist que já existe no seu canal, crie uma nova com o nome que quiser, ou deixe o vídeo fora de playlists.",
+    "O sino avisa quando a thumbnail e a sinopse de um vídeo estão prontas para você ver."
+   ]
+  },
+  {
+   "v": "1.13.0",
+   "data": "2027-01-01",
+   "titulo": "Cenário atrás de você, com ou sem fundo verde.",
+   "itens": [
+    "Em Configurações, Cenário, ou na janela da câmera, você escolhe o que aparece atrás de você. O cenário já sai gravado no vídeo.",
+    "Estúdio da Aula Magna em novo ângulo, de frente. A televisão mostra o nome da disciplina aberta, ou o texto que você escrever.",
+    "Mais sete cenários, o desfoque do ambiente e a opção de usar a sua própria imagem.",
+    "Tenho um fundo verde atrás de mim: o recorte passa a ser pela cor, e o aplicativo avisa se o tecido está mal iluminado ou não aparece.",
+    "Sem fundo verde, o recorte segue a sua silhueta.",
+    "Ajuste fino: desfoque, aproximação e posição do cenário, recorte e maciez da borda.",
+    "Sem cenário, a câmera grava exatamente como antes.",
+    "As Configurações abertas dentro do estúdio voltam a mostrar o título e a primeira aba."
+   ]
+  },
+  {
    "v": "1.12.2",
    "data": "2027-01-01",
    "titulo": "Sem internet, o pedido segue sozinho.",
