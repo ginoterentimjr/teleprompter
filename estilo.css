@@ -255,3 +255,4 @@ dialog.mar{width:min(860px,94vw)}.mar .obs{margin:4px 0 12px}.mrf{display:flex;f
 .nv{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}.nv p{margin:2px 0 10px;line-height:1.5}.nv .nvh{color:var(--mu)}
 .pdq{margin:4px 0 0 34px;font-size:14px}
 .pnt{margin:2px 0 8px;font-size:14px}.pnt:empty{display:none}
+.plog p.pag[hidden]{display:none}.plog p.pag:not([hidden])+p span{font-weight:400;color:inherit}

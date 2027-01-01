@@ -1,6 +1,15 @@
 {
  "versoes": [
   {
+   "v": "1.10.3",
+   "data": "2027-01-01",
+   "titulo": "Notícia da produção a cada minuto.",
+   "itens": [
+    "No topo de O que está acontecendo, a linha “agora” mostra a etapa e a porcentagem, sem espera.",
+    "O Claude passa a avisar o painel no máximo a cada 2 minutos."
+   ]
+  },
+  {
    "v": "1.10.2",
    "data": "2027-01-01",
    "titulo": "A porcentagem da produção anda o tempo todo.",
