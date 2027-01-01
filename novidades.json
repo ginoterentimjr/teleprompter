@@ -1,6 +1,21 @@
 {
  "versoes": [
   {
+ "v": "1.13.0",
+ "data": "2027-01-01",
+ "titulo": "Cenário atrás de você, com ou sem fundo verde.",
+ "itens": [
+  "Em Configurações, Cenário, ou na janela da câmera, você escolhe o que aparece atrás de você. O cenário já sai gravado no vídeo.",
+  "Estúdio da Aula Magna em novo ângulo, de frente. A televisão mostra o nome da disciplina aberta, ou o texto que você escrever.",
+  "Mais sete cenários, o desfoque do ambiente e a opção de usar a sua própria imagem.",
+  "Tenho um fundo verde atrás de mim: o recorte passa a ser pela cor, e o aplicativo avisa se o tecido está mal iluminado ou não aparece.",
+  "Sem fundo verde, o recorte segue a sua silhueta.",
+  "Ajuste fino: desfoque, aproximação e posição do cenário, recorte e maciez da borda.",
+  "Sem cenário, a câmera grava exatamente como antes.",
+  "As Configurações abertas dentro do estúdio voltam a mostrar o título e a primeira aba."
+ ]
+},
+{
    "v": "1.12.2",
    "data": "2027-01-01",
    "titulo": "Sem internet, o pedido segue sozinho.",
