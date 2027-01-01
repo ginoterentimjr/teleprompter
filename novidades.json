@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.10.0",
+   "data": "2027-01-01",
+   "titulo": "Uma ligação só com o Claude, para tudo o que o teleprompter precisar.",
+   "itens": [
+    "Pedir ao Claude: reescrever frases, preparar cortes ou qualquer outro pedido, pela aba Produção.",
+    "A resposta aparece na própria tela, em todos os aparelhos.",
+    "Frases novas entram no roteiro com um clique, e você escolhe uma por uma.",
+    "A janela de ligação ficou mais clara, e o navegador não preenche mais o seu e-mail nela."
+   ]
+  },
+  {
    "v": "1.9.2",
    "data": "2027-01-01",
    "titulo": "Roteiros dos Vídeos 3 a 8 conversam com as disciplinas que a turma já fez.",
