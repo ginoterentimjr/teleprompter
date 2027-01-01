@@ -1,6 +1,14 @@
 {
  "versoes": [
   {
+   "v": "1.14.5",
+   "data": "2027-01-01",
+   "titulo": "Slides novos dos Vídeos 5 a 8.",
+   "itens": [
+    "Os slides agora acompanham as dinâmicas novas, no teleprompter e nos arquivos para baixar."
+   ]
+  },
+  {
    "v": "1.14.4",
    "data": "2027-01-01",
    "titulo": "Você sempre sabe qual vídeo está gravando.",
