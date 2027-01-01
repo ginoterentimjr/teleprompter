@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.15.0",
+   "data": "2027-01-01",
+   "titulo": "Cortes para as redes e o Stream Deck Neo.",
+   "itens": [
+    "Cada vídeo pronto ganhou o botão Gerar cortes, na aba Publicação. Você escolhe a quantidade (começa em 3), assiste, aprova, pede outro ou descarta. A legenda vem pronta para Instagram e LinkedIn. Nada é publicado sem a sua ordem.",
+    "O Stream Deck Neo ganhou uma página inteira, com 8 teclas desenhadas e animadas: Gravar, Pausar, Importante, Editar, Não sou eu, Câmera, Microfone e Testar som.",
+    "Em Configurações, Stream Deck Neo, o botão Configurar instala a página. Apertar de novo devolve as 8 teclas à configuração inicial.",
+    "As teclas da câmera, do microfone e do som abrem e fecham no mesmo toque."
+   ]
+  },
+  {
    "v": "1.14.5",
    "data": "2027-01-01",
    "titulo": "Slides novos dos Vídeos 5 a 8.",
