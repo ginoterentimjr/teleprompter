@@ -1,6 +1,19 @@
 {
  "versoes": [
   {
+   "v": "1.9.0",
+   "data": "2026-12-31",
+   "titulo": "Um sino com tudo o que espera você, e a produção começa no clique.",
+   "itens": [
+    "Central de pendências: o sino, no alto, mostra quantas ações esperam você, com prioridade e prazo. Um clique leva à tela certa.",
+    "A pendência só sai quando a ação é feita. Ver não conta. O que foi resolvido fica em Resolvidas.",
+    "A lista é a mesma em todos os aparelhos e navegadores.",
+    "Processar áudio fala direto com o Claude, sem passar pelo Studio. Falta só ligar uma vez, e vale para tudo.",
+    "A barra de produção anda ao vivo, com a porcentagem e o registro do que está sendo feito.",
+    "Seus trechos, a aprovação do filme e a situação de cada vídeo aparecem em qualquer aparelho, mesmo sem a pasta."
+   ]
+  },
+  {
    "v": "1.8.2",
    "data": "2026-12-31",
    "titulo": "Roteiros do 3 ao 8 no tom de quem aprende junto.",
