@@ -1,12 +1,20 @@
 {
  "versoes": [
   {
+   "v": "1.19.2",
+   "data": "2027-01-02",
+   "titulo": "A Versão do diretor chegou ao teleprompter.",
+   "itens": [
+    "O card \"Versão do diretor\" traz o bate-bola final: perguntas da turma, bastidores e as cenas que merecem ser vistas de novo.",
+    "Roteiro e slides do Vídeo 8 revistos: a padaria vende pão pré-assado. Slides na versão 5."
+   ]
+  },
+  {
    "v": "1.19.1",
    "data": "2027-01-02",
    "titulo": "Um card só para as inserções do Vídeo 7.",
    "itens": [
-    "O card \"Vídeo 7 - Inserções\" traz três trechos curtos para gravar à parte. As duas gravações viram um filme só.",
-    "Roteiro e slides do Vídeo 8 revistos: a padaria vende pão pré-assado, que termina no forno da cafeteria. Slides na versão 5."
+    "O card \"Vídeo 7 - Inserções\" traz três trechos curtos para gravar à parte. As duas gravações viram um filme só."
    ]
   },
   {
