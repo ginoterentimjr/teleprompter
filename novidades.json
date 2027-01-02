@@ -1,6 +1,15 @@
 {
  "versoes": [
   {
+   "v": "1.19.0",
+   "data": "2027-01-01",
+   "titulo": "Baixe a transcrição de cada vídeo com um clique.",
+   "itens": [
+    "Todo vídeo pronto tem o botão Transcrição: texto em Word, em PDF, com o minuto de cada trecho, e a legenda em SRT.",
+    "Na aba de materiais, todas as transcrições ficam juntas, com um botão para baixar tudo de uma vez."
+   ]
+  },
+  {
    "v": "1.18.1",
    "data": "2027-01-01",
    "titulo": "Você acompanha o envio da gravação, passo a passo.",
