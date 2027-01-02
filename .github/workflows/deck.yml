@@ -1,0 +1,22 @@
+name: Prova Stream Deck
+on: { push: { branches: [prova-deck] } }
+jobs:
+  olha:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; brew install --cask elgato-stream-deck 2>&1 | tail -3
+          A="/Applications/Elgato Stream Deck.app"; ls /Applications | grep -i elgato
+          defaults read "$A/Contents/Info" CFBundleShortVersionString
+          find "$A" -name "*.streamDeckProfile" -o -name "*.sdProfile" -o -iname "*DefaultProfile*" | head -40 | tee out/perfis.txt
+          F=$(find "$A" -name "*.streamDeckProfile" | head -1); [ -n "$F" ] && { unzip -l "$F" | head -20; }
+          for f in $(find "$A" -name manifest.json -path "*sdProfile*" | head -3 | tr ' ' '~'); do cat "${f//\~/ }"; echo; done
+          strings -a "$A/Contents/MacOS/"* | grep -E "FormatVersion|RequiredPlugins|package\.json|streamDeckProfile|ProfilesV[0-9]|AppIdentifier|DeviceModel|\.sdProfile|BackupV" | sort -u | head -60
+          ls "$A/Contents/Resources" | head -60
+          open -a "$A"; sleep 25; ls -R "$HOME/Library/Application Support/com.elgato.StreamDeck" | head -60
+          screencapture -x out/1.png; open plugin/Teleprompter.streamDeckPlugin; sleep 8; screencapture -x out/2.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out, path: out }
