@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.17.0",
+   "data": "2027-01-01",
+   "titulo": "Escolha a página do Stream Deck, com backup, e veja o som enquanto grava.",
+   "itens": [
+    "Ao instalar no Stream Deck, você vê as páginas que já tem, com os ícones de verdade, e escolhe onde o Teleprompter entra: numa página em branco, nas teclas livres, numa página nova ou num perfil separado.",
+    "Nenhum ícone seu é sobrescrito. A página vai para uma cópia do perfil, e o original fica intacto.",
+    "Antes de cada instalação sai um backup de todos os perfis, na pasta Backups do Stream Deck. Também dá para fazer só o backup.",
+    "Na tela de gravação, as barras de som acompanham a sua voz: verde é bom, amarelo está perto do limite e vermelho está alto demais. A janela solta do texto mostra um medidor na lateral."
+   ]
+  },
+  {
    "v": "1.16.0",
    "data": "2027-01-01",
    "titulo": "Stream Deck Neo e Stream Deck XL, cada um com a sua página.",
