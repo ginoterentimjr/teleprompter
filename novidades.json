@@ -1,6 +1,14 @@
 {
  "versoes": [
   {
+   "v": "1.19.1",
+   "data": "2027-01-02",
+   "titulo": "Um card só para as inserções do Vídeo 7.",
+   "itens": [
+    "O card \"Vídeo 7 - Inserções\" traz três trechos curtos para gravar à parte. As duas gravações viram um filme só."
+   ]
+  },
+  {
    "v": "1.19.0",
    "data": "2027-01-01",
    "titulo": "Baixe a transcrição de cada vídeo com um clique.",
