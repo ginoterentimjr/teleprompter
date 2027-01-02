@@ -5,14 +5,24 @@ jobs:
   olha:
     runs-on: macos-15
     timeout-minutes: 15
+    env: { TP_PROVA: '1' }
     steps:
       - uses: actions/checkout@v4
       - run: |
           set +e; mkdir -p out; brew install --cask elgato-stream-deck 2>&1 | tail -1
-          A="/Applications/Elgato Stream Deck.app"; S="$HOME/Library/Application Support/com.elgato.StreamDeck"
-          open -a "$A"; sleep 25; cd "$S"; echo "== V3"; find ProfilesV3 | head -40; for f in $(find ProfilesV3 -name manifest.json); do echo "-- $f"; head -c 1500 "$f"; echo; done
-          echo "== BACKUP"; B=$(ls BackupV3/* | head -1); unzip -l "$B" | head -30; unzip -p "$B" package.json | head -c 1500; echo
-          cd -; screencapture -x out/1.png
-          open "$A/Contents/Resources/DefaultProfiles/StreamDeckXL_macDefault.streamDeckProfile"; sleep 8; screencapture -x out/2.png; echo "== DEPOIS"; ls "$S/ProfilesV3"
-          for f in "$S"/ProfilesV3/*/manifest.json; do cat "$f"; echo; done; defaults read com.elgato.StreamDeck 2>/dev/null | head -60
+          A="/Applications/Elgato Stream Deck.app"; S="$HOME/Library/Application Support/com.elgato.StreamDeck"; f(){ screencapture -x out/$1.png; }; ent(){ osascript -e 'tell application "Elgato Stream Deck" to activate' -e 'delay 1' -e 'tell application "System Events" to key code 36' 2>&1; sleep 6; }
+          defaults write com.elgato.StreamDeck SUEnableAutomaticChecks -bool false
+          open -a "$A"; sleep 25; f 1
+          open plugin/Teleprompter.streamDeckPlugin; sleep 6; f 2; ent; f 3
+          open "$A/Contents/Resources/DefaultProfiles/StreamDeck_macDefault.streamDeckProfile"; sleep 6; ent; f 4
+          ls "$S/Plugins" | grep -i tele; echo "== LISTA 1"; node aplicativo/streamdeck/prova-real.mjs lista 2>/dev/null
+          echo "== INSTALA na pagina vazia"; node aplicativo/streamdeck/prova-real.mjs 0 "Default Profile" 2>/dev/null; sleep 6; f 5; ent; f 6
+          echo "== LISTA 2"; node aplicativo/streamdeck/prova-real.mjs lista 2>/dev/null
+          O=$(ls "$S/ProfilesV3" | wc -l); echo perfis $O; for m in "$S"/ProfilesV3/*/manifest.json; do cat "$m"; echo; done
+          echo "== INSTALA nova pagina no perfil cheio"; N=$(node -e 'const fs=require("fs"),d=process.argv[1];for(const x of fs.readdirSync(d)){const m=JSON.parse(fs.readFileSync(d+"/"+x+"/manifest.json"));if(m.Name!=="Default Profile"&&!/Tele/.test(m.Name)){console.log(m.Name);break}}' "$S/ProfilesV3"); echo "[$N]"; node aplicativo/streamdeck/prova-real.mjs nova "$N" 2>/dev/null; sleep 6; ent; f 7
+          for m in "$S"/ProfilesV3/*/manifest.json; do cat "$m"; echo; done
+          osascript -e 'tell application "Elgato Stream Deck" to quit'; sleep 6; open -a "$A"; sleep 12; f 8
+          for m in "$S"/ProfilesV3/*/Profiles/*/manifest.json; do grep -q teleprompter "$m" && { echo "-- $m"; head -c 900 "$m"; echo; }; done
+          ls -la "$HOME/Backups do Stream Deck"; open "$(ls "$HOME/Backups do Stream Deck/"* | head -1)" ; ls "$HOME/Backups do Stream Deck/" | head -1; open "$HOME/Backups do Stream Deck/$(ls "$HOME/Backups do Stream Deck" | head -1)"; sleep 6; f 9
+          cat "$S/Resources/manifest.json"; unzip -p "$(ls "$S"/BackupV3/* | head -1)" Resources/manifest.json; echo; pgrep -fl teleprompter | head
           git config user.name prova; git config user.email prova@x; git checkout -q -b prova-saida; git add -A out; git commit -qm saida; git push -qf origin prova-saida
