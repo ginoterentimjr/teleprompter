@@ -1,6 +1,16 @@
 {
  "versoes": [
   {
+   "v": "1.17.1",
+   "data": "2027-01-01",
+   "titulo": "As teclas do Stream Deck sempre respondem.",
+   "itens": [
+    "Com o Teleprompter desligado, a tecla mostra “Toque e ligue”. Um toque abre esta página e faz a ligação.",
+    "Fora do estúdio, ou com uma janela aberta, a tela diz que a tecla chegou e o que falta para ela agir. Antes, nada acontecia.",
+    "O plugin não instala mais um perfil por conta própria: você escolhe a página, e o backup sai antes."
+   ]
+  },
+  {
    "v": "1.17.0",
    "data": "2027-01-01",
    "titulo": "Escolha a página do Stream Deck, com backup, e veja o som enquanto grava.",
