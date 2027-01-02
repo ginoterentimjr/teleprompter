@@ -1,6 +1,17 @@
 {
  "versoes": [
   {
+   "v": "1.18.0",
+   "data": "2027-01-01",
+   "titulo": "Você acompanha o envio da gravação, passo a passo.",
+   "itens": [
+    "Barra de progresso enquanto os arquivos vão para a pasta do Dropbox, com o nome e o tamanho de cada um. No fim, o tamanho é conferido no disco.",
+    "Em cada vídeo pedido, a trilha do envio: gravação na pasta, pedido no servidor, arquivos na nuvem do Dropbox e Claude produzindo.",
+    "O Claude confere na nuvem do Dropbox se os arquivos chegaram inteiros e diz quantos faltam. O botão Conferir no Dropbox repete a conferência.",
+    "O botão Começar agora, que abria uma página vazia, saiu. No lugar dele, Chamar o Claude copia a mensagem pronta para você colar na conversa."
+   ]
+  },
+  {
    "v": "1.17.1",
    "data": "2027-01-01",
    "titulo": "As teclas do Stream Deck sempre respondem.",
