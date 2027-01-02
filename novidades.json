@@ -1,10 +1,11 @@
 {
  "versoes": [
   {
-   "v": "1.18.0",
+   "v": "1.18.1",
    "data": "2027-01-01",
    "titulo": "Você acompanha o envio da gravação, passo a passo.",
    "itens": [
+    "Cada vídeo mostra quantos créditos do ElevenLabs usou e o custo estimado em dólar. No alto da aba Produção aparece o total da disciplina.",
     "Barra de progresso enquanto os arquivos vão para a pasta do Dropbox, com o nome e o tamanho de cada um. No fim, o tamanho é conferido no disco.",
     "Em cada vídeo pedido, a trilha do envio: gravação na pasta, pedido no servidor, arquivos na nuvem do Dropbox e Claude produzindo.",
     "O Claude confere na nuvem do Dropbox se os arquivos chegaram inteiros e diz quantos faltam. O botão Conferir no Dropbox repete a conferência.",
